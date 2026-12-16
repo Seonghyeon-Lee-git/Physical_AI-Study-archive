@@ -1,0 +1,13 @@
+# YOLO 학습 데이터 설정 (make_pick_place_dataset.py가 만든 datasets 폴더 기준)
+# path : 데이터 폴더. 이 파일과 같은 폴더(작업 폴더)에 datasets가 있다고 가정
+#        상대 경로는 Ultralytics 설정의 datasets_dir 기준으로 해석되므로 ./ 를 붙여 현재 폴더 기준으로 지정
+path: ./datasets
+train: train/images      # 학습 이미지 (path 기준) - 라벨은 train/labels 에서 자동으로 찾음
+val: val/images          # 검증 이미지 (path 기준)
+
+# Classes (번호 순서가 라벨 파일의 클래스 번호와 같아야 함)
+names:
+  0: milk
+  1: bread
+  2: coke_can
+  3: cereal_box
