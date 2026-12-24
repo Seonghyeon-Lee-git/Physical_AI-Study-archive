@@ -1,0 +1,216 @@
+<?xml version="1.0"?>
+<robot name="weld_robot">
+  <material name="gray"> <color rgba="0.3 0.3 0.3 1.0"/> </material>
+  <material name="white"> <color rgba="0.9 0.9 0.9 1.0"/> </material>
+  <material name="orange"> <color rgba="1.0 0.4 0.0 1.0"/> </material>
+  <material name="yellow"> <color rgba="1.0 0.8 0.0 1.0"/> </material>
+
+  <link name="base"/>
+
+  <joint name="fixed" type="fixed">
+    <parent link="base"/>
+    <child link="link1"/>
+    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+  <link name="link1">
+    <inertial>
+      <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+      <mass value="4.0"/>
+      <inertia ixx="0.023333" ixy="0.0" ixz="0.0" iyy="0.023333" iyz="0.0" izz="0.020000"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.2"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.2"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint1" type="revolute">
+    <origin xyz="0.0 0.0 0.2" rpy="0.0 0.0 0.0"/>
+    <parent link="link1"/>
+    <child link="link2"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="-2.9" upper="2.9" effort="80.0" velocity="1.5"/>
+  </joint>
+
+  <link name="link2">
+    <inertial>
+      <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+      <mass value="2.0"/>
+      <inertia ixx="0.009117" ixy="0.0" ixz="0.0" iyy="0.009117" iyz="0.0" izz="0.004900"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.07" length="0.2"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.07" length="0.2"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint2" type="revolute">
+    <origin xyz="0.0 0.0 0.2" rpy="0.0 0.0 0.0"/>
+    <parent link="link2"/>
+    <child link="link3"/>
+    <axis xyz="0.0 1.0 0.0"/>
+    <limit lower="-1.6" upper="1.6" effort="80.0" velocity="1.5"/>
+  </joint>
+
+  <link name="link3">
+    <inertial>
+      <origin xyz="0.0 0.0 0.2" rpy="0.0 0.0 0.0"/>
+      <mass value="2.0"/>
+      <inertia ixx="0.027733" ixy="0.0" ixz="0.0" iyy="0.027733" iyz="0.0" izz="0.002133"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.2" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.08 0.08 0.4"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.2" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.08 0.08 0.4"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint3" type="revolute">
+    <origin xyz="0.0 0.0 0.4" rpy="0.0 0.0 0.0"/>
+    <parent link="link3"/>
+    <child link="link4"/>
+    <axis xyz="0.0 1.0 0.0"/>
+    <limit lower="-2.6" upper="2.6" effort="60.0" velocity="1.5"/>
+  </joint>
+
+  <link name="link4">
+    <inertial>
+      <origin xyz="0.0 0.0 0.175" rpy="0.0 0.0 0.0"/>
+      <mass value="1.5"/>
+      <inertia ixx="0.015762" ixy="0.0" ixz="0.0" iyy="0.015762" iyz="0.0" izz="0.000900"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.175" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.06 0.06 0.35"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.175" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.06 0.06 0.35"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint4" type="revolute">
+    <origin xyz="0.0 0.0 0.35" rpy="0.0 0.0 0.0"/>
+    <parent link="link4"/>
+    <child link="link5"/>
+    <axis xyz="0.0 1.0 0.0"/>
+    <limit lower="-2.0" upper="2.0" effort="30.0" velocity="1.5"/>
+  </joint>
+
+  <link name="link5">
+    <inertial>
+      <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.000521" ixy="0.0" ixz="0.0" iyy="0.000521" iyz="0.0" izz="0.000208"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.05 0.05 0.1"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.05 0.05 0.1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint5" type="revolute">
+    <origin xyz="0.0 0.0 0.1" rpy="0.0 0.0 0.0"/>
+    <parent link="link5"/>
+    <child link="torch_holder"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="-3.14" upper="3.14" effort="10.0" velocity="3.0"/>
+  </joint>
+
+  <link name="torch_holder">
+    <inertial>
+      <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.000158" ixy="0.0" ixz="0.0" iyy="0.000158" iyz="0.0" izz="0.000135"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.03" length="0.06"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.03" length="0.06"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="torch_fixed" type="fixed">
+    <origin xyz="0.0 0.0 0.06" rpy="0.0 0.524 0.0"/>
+    <parent link="torch_holder"/>
+    <child link="torch"/>
+  </joint>
+
+  <link name="torch">
+    <inertial>
+      <origin xyz="0.0 0.0 0.075" rpy="0.0 0.0 0.0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.000158" ixy="0.0" ixz="0.0" iyy="0.000158" iyz="0.0" izz="0.000135"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.075" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.012" length="0.15"/>
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.075" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.012" length="0.15"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="tip_fixed" type="fixed">
+    <origin xyz="0.0 0.0 0.15" rpy="0.0 0.0 0.0"/>
+    <parent link="torch"/>
+    <child link="torch_tip"/>
+  </joint>
+
+  <link name="torch_tip"/>
+</robot>
