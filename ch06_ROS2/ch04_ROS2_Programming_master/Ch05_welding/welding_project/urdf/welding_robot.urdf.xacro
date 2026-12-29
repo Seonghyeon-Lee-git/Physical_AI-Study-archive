@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="welding_robot">
+
+  <xacro:include filename="$(find welding_project)/urdf/panda_body.xacro"/>
+  <xacro:include filename="$(find welding_project)/urdf/welding_torch.xacro"/>
+
+  <!-- 0. world 프레임 추가 (TF 기준점 및 KDL 경고 방지) -->
+  <link name="world"/>
+  <joint name="panda_joint_world" type="fixed">
+    <parent link="world"/>
+    <child link="panda_link0"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 1. 받침대 + Panda 팔 (joint1 ~ joint7, link8 포함) -->
+  <xacro:panda_body/>
+
+  <!-- 2. link8에 용접 토치 부착 (tool_tip 자동 생성) -->
+  <xacro:welding_torch parent="panda_link8"/>
+
+</robot>
