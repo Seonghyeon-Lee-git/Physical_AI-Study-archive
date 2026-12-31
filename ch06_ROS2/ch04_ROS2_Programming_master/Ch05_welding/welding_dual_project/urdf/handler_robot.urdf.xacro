@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="handler_robot">
+
+  <xacro:include filename="$(find welding_dual_project)/urdf/panda_body.xacro"/>
+
+  <!-- 0. world 프레임 추가 -->
+  <link name="world"/>
+  <joint name="panda_joint_world" type="fixed">
+    <parent link="world"/>
+    <child link="panda_link0"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 1. Panda 팔 (handler 네임스페이스) -->
+  <xacro:panda_body ns="handler"/>
+
+  <!-- 2. link8에 진공 흡착기 부착 (집게 밖으로 뻗어 나오게 길이 연장) -->
+  <joint name="suction_cup_joint" type="fixed">
+    <parent link="panda_link8"/>
+    <child link="suction_cup"/>
+    <origin xyz="0 0 0.0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="suction_cup">
+    <!-- 1단 짙은 회색 본체 (길이 0.14m로 집게 밖으로 돌출) -->
+    <visual>
+      <origin xyz="0 0 0.07" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.020" length="0.14"/>
+      </geometry>
+      <material name="body_dark_gray">
+        <color rgba="0.28 0.28 0.30 1.0"/>
+      </material>
+    </visual>
+
+    <!-- 2단 꺾인 노즐 연결부 -->
+    <visual>
+      <origin xyz="0.025 0 0.165" rpy="0 0.55 0"/>
+      <geometry>
+        <cylinder radius="0.011" length="0.07"/>
+      </geometry>
+      <material name="nozzle_gray">
+        <color rgba="0.40 0.40 0.42 1.0"/>
+      </material>
+    </visual>
+
+    <!-- 3단 검은색 흡착 팁 -->
+    <visual>
+      <origin xyz="0.048 0 0.198" rpy="0 0.55 0"/>
+      <geometry>
+        <cylinder radius="0.018" length="0.022"/>
+      </geometry>
+      <material name="cup_black">
+        <color rgba="0.10 0.10 0.12 1.0"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.07" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.020" length="0.14"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.2"/>
+      <origin xyz="0 0 0.07" rpy="0 0 0"/>
+      <inertia ixx="0.0002" ixy="0.0" ixz="0.0"
+               iyy="0.0002" iyz="0.0"
+               izz="0.0002"/>
+    </inertial>
+  </link>
+
+  <!-- DetachableJoint 플러그인 (흡착기 수직 철판 연결 해제) -->
+  <gazebo>
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>panda_link7</parent_link>
+      <child_model>vertical_plate</child_model>
+      <child_link>plate_link</child_link>
+      <attach_topic>/handler/attach</attach_topic>
+      <detach_topic>/handler/detach</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+  </gazebo>
+
+</robot>

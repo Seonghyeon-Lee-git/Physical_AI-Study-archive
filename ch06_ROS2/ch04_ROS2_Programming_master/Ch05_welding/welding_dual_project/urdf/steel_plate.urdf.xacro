@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="steel_plate">
+
+  <link name="steel_plate_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.00225" ixy="0" ixz="0"
+               iyy="0.00225" iyz="0"
+               izz="0.00450"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.30 0.30 0.01"/>
+      </geometry>
+      <material name="copper">
+        <color rgba="0.72 0.45 0.20 1.0"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.30 0.30 0.01"/>
+      </geometry>
+    </collision>
+  </link>
+
+</robot>

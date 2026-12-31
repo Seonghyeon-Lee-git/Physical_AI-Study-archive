@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="vertical_plate">
+
+  <link name="plate_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.0017" ixy="0" ixz="0"
+               iyy="0.0054" iyz="0"
+               izz="0.0038"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.30 0.01 0.20"/>
+      </geometry>
+      <material name="copper">
+        <color rgba="0.72 0.45 0.20 1.0"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.30 0.01 0.20"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- 용접 결합용 DetachableJoint (vertical_plate <-> steel_plate) -->
+  <gazebo>
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>plate_link</parent_link>
+      <child_model>steel_plate</child_model>
+      <child_link>steel_plate_link</child_link>
+      <attach_topic>/weld/attach</attach_topic>
+      <detach_topic>/weld/detach</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+  </gazebo>
+
+</robot>

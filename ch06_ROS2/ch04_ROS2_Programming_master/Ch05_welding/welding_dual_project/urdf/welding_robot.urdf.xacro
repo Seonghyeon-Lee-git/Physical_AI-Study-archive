@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="welding_robot">
+
+  <xacro:include filename="$(find welding_dual_project)/urdf/panda_body.xacro"/>
+  <xacro:include filename="$(find welding_dual_project)/urdf/welding_torch.xacro"/>
+
+  <!-- 0. world 프레임 추가 -->
+  <link name="world"/>
+  <joint name="panda_joint_world" type="fixed">
+    <parent link="world"/>
+    <child link="panda_link0"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 1. Panda 팔 (welder 네임스페이스) -->
+  <xacro:panda_body ns="welder"/>
+
+  <!-- 2. link8에 용접 토치 부착 -->
+  <xacro:welding_torch parent="panda_link8"/>
+
+</robot>

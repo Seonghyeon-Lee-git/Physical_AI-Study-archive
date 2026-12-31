@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- =========================
+       1. 색상 팔레트 (여기 숫자만 고치면 전체 반영)
+       ========================= -->
+  <xacro:property name="color_steel"        value="0.60 0.62 0.65 1.0"/>  <!-- 철판 (구리색으로 바꿀 때: 0.72 0.45 0.20 1.0) -->
+  <xacro:property name="color_table"        value="0.40 0.40 0.45 1.0"/>  <!-- 작업대 -->
+  <xacro:property name="color_toolbox"      value="0.00 0.30 0.62 1.0"/>  <!-- 공구함 -->
+  <xacro:property name="color_fence"        value="0.95 0.75 0.05 1.0"/>  <!-- 안전 펜스 -->
+  <xacro:property name="color_wall"         value="0.82 0.82 0.82 1.0"/>  <!-- 벽 -->
+  <xacro:property name="color_welder"       value="0.15 0.35 0.70 1.0"/>  <!-- 용접기 본체 -->
+  <xacro:property name="color_dark_gray"    value="0.20 0.20 0.20 1.0"/>  <!-- 와이어 공급기 등 -->
+  <xacro:property name="color_gas_tank"     value="0.25 0.45 0.35 1.0"/>  <!-- 가스통 -->
+  <xacro:property name="color_hood"         value="0.70 0.72 0.75 0.85"/>  <!-- 후드 -->
+  <xacro:property name="color_duct"         value="0.60 0.62 0.65 1.0"/>  <!-- 후드 관 -->
+  <xacro:property name="color_jig"          value="0.85 0.35 0.10 1.0"/>  <!-- 고정 지그 -->
+  <xacro:property name="color_extinguisher" value="0.85 0.10 0.10 1.0"/>  <!-- 소화기 -->
+  <xacro:property name="color_torch_handle" value="0.15 0.15 0.15 1.0"/>  <!-- 토치 손잡이 -->
+  <xacro:property name="color_copper"       value="0.72 0.28 0.08 1.0"/>  <!-- 구리색 (노즐/구리철판) -->
+  <xacro:property name="color_wire"         value="0.85 0.85 0.88 1.0"/>  <!-- 용접 와이어 -->
+
+  <!-- =========================
+       2. 공용 박스 매크로 (z = 바닥면 기준)
+       ========================= -->
+  <xacro:macro name="fixed_box"
+               params="name parent:='base' x:=0 y:=0 z:=0 roll:=0 pitch:=0 yaw:=0
+                       sx sy sz rgba mass:=1.0 inertia:=0.01">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 ${sz/2.0}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${sx} ${sy} ${sz}"/>
+        </geometry>
+        <material name="${name}_mat">
+          <color rgba="${rgba}"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${sz/2.0}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${sx} ${sy} ${sz}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 ${sz/2.0}" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${inertia}" ixy="0.0" ixz="0.0"
+                 iyy="${inertia}" iyz="0.0" izz="${inertia}"/>
+      </inertial>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <origin xyz="${x} ${y} ${z}" rpy="${roll} ${pitch} ${yaw}"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- =========================
+       3. 공용 원통 매크로 (z = 바닥면 기준)
+       ========================= -->
+  <xacro:macro name="fixed_cylinder"
+               params="name parent:='factory_base' x:=0 y:=0 z:=0 roll:=0 pitch:=0 yaw:=0
+                       radius length rgba mass:=1.0 inertia:=0.01">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 ${length/2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${radius}" length="${length}"/>
+        </geometry>
+        <material name="${name}_mat">
+          <color rgba="${rgba}"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${length/2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${radius}" length="${length}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 ${length/2.0}" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${inertia}" ixy="0.0" ixz="0.0"
+                 iyy="${inertia}" iyz="0.0" izz="${inertia}"/>
+      </inertial>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <origin xyz="${x} ${y} ${z}" rpy="${roll} ${pitch} ${yaw}"/>
+    </joint>
+  </xacro:macro>
+
+</robot>
