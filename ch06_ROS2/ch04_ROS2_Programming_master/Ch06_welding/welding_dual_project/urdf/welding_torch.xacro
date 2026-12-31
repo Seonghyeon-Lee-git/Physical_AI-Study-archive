@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- shapes.xacro 불러오기 -->
+  <xacro:include filename="$(find welding_dual_project)/urdf/shapes.xacro"/>
+
+  <!-- 용접 토치 전체 매크로 (parent: panda_link8) -->
+  <xacro:macro name="welding_torch" params="parent">
+    <!-- 1. 손잡이 (12 cm: parent 끝인 z=0에서 시작) -->
+    <xacro:fixed_cylinder name="torch_handle" parent="${parent}"
+                          radius="0.018" length="0.12" z="0.0"
+                          rgba="${color_torch_handle}"
+                          mass="0.05" inertia="0.0001"/>
+
+    <!-- 2. 노즐 (9 cm: 45도 꺾여서 torch_handle 끝인 z=0.12에서 시작) -->
+    <xacro:fixed_cylinder name="torch_nozzle" parent="torch_handle"
+                          radius="0.010" length="0.09" z="0.12" pitch="0.785398"
+                          rgba="${color_copper}"
+                          mass="0.05" inertia="0.0001"/>
+
+    <!-- 4. 와이어 (1.5 cm: 노즐 끝인 z=0.09에 부착) -->
+    <xacro:fixed_cylinder name="torch_wire" parent="torch_nozzle"
+                          radius="0.002" length="0.015" z="0.09"
+                          rgba="${color_wire}"
+                          mass="0.05" inertia="0.0001"/>
+
+    <!-- 5. 와이어 끝점 tool_tip (와이어 끝인 z=0.015에 부착) -->
+    <link name="tool_tip"/>
+    <joint name="tool_tip_joint" type="fixed">
+      <parent link="torch_wire"/>
+      <child link="tool_tip"/>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+</robot>

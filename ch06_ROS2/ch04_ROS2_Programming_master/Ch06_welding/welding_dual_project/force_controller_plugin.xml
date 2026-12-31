@@ -1,0 +1,7 @@
+<library path="force_controller">
+  <class name="grinder_force_controller/ForceController"
+         type="grinder_force_controller::ForceController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Admittance-based force controller for grinder_press_joint</description>
+  </class>
+</library>

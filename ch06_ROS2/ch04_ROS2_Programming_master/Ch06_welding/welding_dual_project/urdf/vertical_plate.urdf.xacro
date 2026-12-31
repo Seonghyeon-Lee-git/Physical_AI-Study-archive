@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="vertical_plate">
+
+  <!-- shapes.xacro 불러오기 -->
+  <xacro:include filename="$(find welding_dual_project)/urdf/shapes.xacro"/>
+
+  <link name="plate_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.0017" ixy="0" ixz="0"
+               iyy="0.0054" iyz="0"
+               izz="0.0038"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.30 0.01 0.20"/>
+      </geometry>
+      <material name="plate_mat">
+        <color rgba="${color_steel}"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.30 0.01 0.20"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- 24개 토막을 자동으로 이어 붙이는 매크로 -->
+  <xacro:macro name="weld_bead_line" params="prefix parent z_pos y_front start_x count:=24 step:=0.01 idx:=0">
+    <xacro:if value="${idx &lt; count}">
+      <!-- 토막마다 돌출 두께(sy)를 살짝 다르게 주어 울퉁불퉁한 굴곡 생성 -->
+      <xacro:property name="sy_val" value="${0.004 + 0.0015 * ((idx % 4 == 1) or (idx % 5 == 2))}"/>
+      <xacro:fixed_box name="${prefix}_${idx}" parent="${parent}"
+                       x="${start_x + idx * step}" y="${y_front - sy_val / 2.0}" z="${z_pos}"
+                       sx="${step}" sy="${sy_val}" sz="0.01"
+                       rgba="${color_weld_bead}" mass="0.002" inertia="0.000001"/>
+      <xacro:weld_bead_line prefix="${prefix}" parent="${parent}" z_pos="${z_pos}"
+                            y_front="${y_front}" start_x="${start_x}" count="${count}"
+                            step="${step}" idx="${idx + 1}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <!-- 1번 줄 (위쪽) 24개 토막 -->
+  <xacro:weld_bead_line prefix="bead_line1" parent="plate_link"
+                        z_pos="0.05" y_front="-0.005" start_x="-0.115"/>
+
+  <!-- 2번 줄 (아래쪽) 24개 토막 -->
+  <xacro:weld_bead_line prefix="bead_line2" parent="plate_link"
+                        z_pos="-0.05" y_front="-0.005" start_x="-0.115"/>
+
+
+  <gazebo>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>plate_link</parent_link>
+      <child_model>handler_robot</child_model>
+      <child_link>panda_link8</child_link>
+      <detach_topic>/handler/detach</detach_topic>
+      <attach_topic>/handler/attach</attach_topic>
+    </plugin>
+  </gazebo>
+  
+</robot>

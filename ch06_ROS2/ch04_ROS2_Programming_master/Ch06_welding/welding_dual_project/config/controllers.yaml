@@ -1,0 +1,46 @@
+/**:
+  controller_manager:
+    ros__parameters:
+      update_rate: 100
+
+      joint_state_broadcaster:
+        type: joint_state_broadcaster/JointStateBroadcaster
+
+      arm_controller:
+        type: joint_trajectory_controller/JointTrajectoryController
+
+  arm_controller:
+    ros__parameters:
+      joints:
+        - panda_joint1
+        - panda_joint2
+        - panda_joint3
+        - panda_joint4
+        - panda_joint5
+        - panda_joint6
+        - panda_joint7
+      command_interfaces:
+        - position
+      state_interfaces:
+        - position
+        - velocity
+
+# grinder 전용 컨트롤러 (handler에는 적용 안 됨)
+grinder:
+  controller_manager:
+    ros__parameters:
+      press_position:
+        type: position_controllers/JointGroupPositionController
+      force_controller:
+        type: grinder_force_controller/ForceController
+
+  press_position:
+    ros__parameters:
+      joints: [grinder_press_joint]
+
+  force_controller:
+    ros__parameters:
+      joint_name: grinder_press_joint
+      target_force: 10.0
+      admittance_gain: 0.010
+      max_stroke: 0.05

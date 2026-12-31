@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="grinder_robot">
+
+  <xacro:include filename="$(find welding_dual_project)/urdf/panda_body.xacro"/>
+  <xacro:include filename="$(find welding_dual_project)/urdf/grinder_tool.xacro"/>
+
+  <!-- 0. world 프레임 추가 -->
+  <link name="world"/>
+  <joint name="panda_joint_world" type="fixed">
+    <parent link="world"/>
+    <child link="panda_link0"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 1. Panda 팔 (grinder 네임스페이스) -->
+  <xacro:panda_body ns="grinder"/>
+
+  <!-- 2. link8에 연마 툴 부착 -->
+  <xacro:grinder_tool parent="panda_link8"/>
+
+  <!-- grinder_robot.urdf.xacro 안의 <robot> 태그 바로 아래에 추가 -->
+  <ros2_control name="GrinderSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="grinder_press_joint">
+      <command_interface name="position"/>
+      <command_interface name="effort"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+  </ros2_control>
+</robot>

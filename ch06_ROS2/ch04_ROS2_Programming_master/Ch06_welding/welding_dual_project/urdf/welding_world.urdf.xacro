@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="welding_world">
+
+  <xacro:include filename="$(find welding_dual_project)/urdf/shapes.xacro"/>
+
+  <!-- 기준이 되는 world 링크와 고정된 base 링크 -->
+  <link name="world"/>
+  <link name="base"/>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base"/>
+  </joint>
+
+  <!-- 2. 매크로 안에서 매크로 쓰기: 안전 펜스 (기둥 2개 + 가로대 2개) -->
+  <xacro:macro name="safety_fence" params="name x y length:=1.6">
+    <!-- 기둥 1 (우측) -->
+    <xacro:fixed_box name="${name}_post1" x="${x}" y="${y - length/2.0}" z="0"
+                     sx="0.06" sy="0.06" sz="1.2" rgba="${color_fence}"/>
+    <!-- 기둥 2 (좌측) -->
+    <xacro:fixed_box name="${name}_post2" x="${x}" y="${y + length/2.0}" z="0"
+                     sx="0.06" sy="0.06" sz="1.2" rgba="${color_fence}"/>
+    <!-- 가로대 1 (상단: z = 1.15) -->
+    <xacro:fixed_box name="${name}_rail1" x="${x}" y="${y}" z="1.15"
+                     sx="0.04" sy="${length}" sz="0.05" rgba="${color_fence}"/>
+    <!-- 가로대 2 (중단: z = 0.60) -->
+    <xacro:fixed_box name="${name}_rail2" x="${x}" y="${y}" z="0.60"
+                     sx="0.04" sy="${length}" sz="0.05" rgba="${color_fence}"/>
+  </xacro:macro>
+
+  <!-- 3. X축(앞뒤) 방향으로 서는 안전 펜스 -->
+  <xacro:macro name="safety_fence_x" params="name x y length:=1.6">
+    <!-- 기둥 1 (뒤쪽) -->
+    <xacro:fixed_box name="${name}_post1" x="${x - length/2.0}" y="${y}" z="0"
+                     sx="0.06" sy="0.06" sz="1.2" rgba="${color_fence}"/>
+    <!-- 기둥 2 (앞쪽) -->
+    <xacro:fixed_box name="${name}_post2" x="${x + length/2.0}" y="${y}" z="0"
+                     sx="0.06" sy="0.06" sz="1.2" rgba="${color_fence}"/>
+    <!-- 가로대 1 (상단: z = 1.15) -->
+    <xacro:fixed_box name="${name}_rail1" x="${x}" y="${y}" z="1.15"
+                     sx="${length}" sy="0.04" sz="0.05" rgba="${color_fence}"/>
+    <!-- 가로대 2 (중단: z = 0.60) -->
+    <xacro:fixed_box name="${name}_rail2" x="${x}" y="${y}" z="0.60"
+                     sx="${length}" sy="0.04" sz="0.05" rgba="${color_fence}"/>
+  </xacro:macro>
+
+  <!-- 작업대 (윗면 z = 0.50 → 높이 0.50, 중심 0.25) -->
+  <xacro:fixed_box name="work_table" x="0.6" y="0.0" z="0.0"
+                   sx="0.8" sy="1.2" sz="0.50" rgba="${color_table}"/>
+
+  <!-- (임시 비활성화: toolbox)
+  <link name="toolbox">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://welding_dual_project/meshes/toolbox.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="toolbox_material">
+        <color rgba="${color_toolbox}"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.058" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.15 0.15 0.116"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin xyz="0 0 0.058" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.0033" ixy="0" ixz="0" iyy="0.0033" iyz="0" izz="0.0038"/>
+    </inertial>
+  </link>
+
+  <joint name="toolbox_joint" type="fixed">
+    <parent link="world"/>
+    <child link="toolbox"/>
+    <origin xyz="0.4 0.4 0.50" rpy="0 0 0"/>
+  </joint>
+  -->
+
+  <!-- 바닥 철판 (길이 30cm: sy="0.3")
+  <xacro:fixed_box name="steel_plate" x="0.6" y="-0.10" z="0.50"
+                   sx="0.3" sy="0.3" sz="0.01" rgba="${color_copper}"/>
+  -->
+  <!-- 세운 철판 (길이 30cm: sy="0.3") 
+  <xacro:fixed_box name="vertical_plate" x="0.6" y="0.35" z="0.50"
+                   sx="0.3" sy="0.01" sz="0.20" rgba="${color_copper}"/>
+  -->
+
+  <!-- 용접선 표시 (얇은 선 형태 3mm x 3mm, 길이 30cm)
+  <link name="weld_seam">
+    <visual>
+      <origin xyz="-0.0015 0 0.0015" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.003 0.30 0.003"/>
+      </geometry>
+      <material name="weld_seam_mat">
+        <color rgba="1.0 0.45 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="weld_seam_joint" type="fixed">
+    <parent link="steel_plate"/>
+    <child link="weld_seam"/>
+    <origin xyz="0.0 0.0 0.01" rpy="0 0 0"/>
+  </joint>
+  -->
+
+  <!-- 안전 펜스 앞뒤 배치 -->
+  <xacro:safety_fence name="fence_front" x="2.1"  y="0.0" length="3.2"/>
+  <xacro:safety_fence name="fence_back"  x="-1.5" y="0.0" length="3.2"/>
+
+  <!-- 안전 펜스 좌우 배치 -->
+  <xacro:safety_fence_x name="fence_left"  x="0.0" y="1.6"  length="1.6"/>
+  <xacro:safety_fence_x name="fence_right" x="0.0" y="-1.6" length="1.6"/>
+
+</robot>

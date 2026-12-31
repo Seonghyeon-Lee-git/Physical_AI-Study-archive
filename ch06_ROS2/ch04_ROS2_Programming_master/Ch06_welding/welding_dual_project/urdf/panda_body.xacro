@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="panda_body" params="ns:='' pkg_name:=moveit_resources_panda_description">
+
+    <!-- 1. 원본 Panda 링크·조인트 한 줄로 전부 불러오기 -->
+    <xacro:include filename="$(find ${pkg_name})/urdf/panda.urdf.xacro"/>
+
+    <!-- 2. Gazebo ros2_control 설정 -->
+    <ros2_control name="GazeboSimSystem" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+      <joint name="panda_joint1"><command_interface name="position"/><state_interface name="position"><param name="initial_value">0.0</param></state_interface><state_interface name="velocity"/></joint>
+      <joint name="panda_joint2"><command_interface name="position"/><state_interface name="position"><param name="initial_value">-0.5</param></state_interface><state_interface name="velocity"/></joint>
+      <joint name="panda_joint3"><command_interface name="position"/><state_interface name="position"><param name="initial_value">0.0</param></state_interface><state_interface name="velocity"/></joint>
+      <joint name="panda_joint4"><command_interface name="position"/><state_interface name="position"><param name="initial_value">-1.5</param></state_interface><state_interface name="velocity"/></joint>
+      <joint name="panda_joint5"><command_interface name="position"/><state_interface name="position"><param name="initial_value">0.0</param></state_interface><state_interface name="velocity"/></joint>
+      <joint name="panda_joint6"><command_interface name="position"/><state_interface name="position"><param name="initial_value">1.571</param></state_interface><state_interface name="velocity"/></joint>
+      <joint name="panda_joint7"><command_interface name="position"/><state_interface name="position"><param name="initial_value">0.785</param></state_interface><state_interface name="velocity"/></joint>
+    </ros2_control>
+
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <ros>
+          <namespace>${ns}</namespace>
+        </ros>
+        <parameters>$(find welding_dual_project)/config/controllers.yaml</parameters>
+        <position_proportional_gain>1.0</position_proportional_gain>
+      </plugin>
+    </gazebo>
+
+  </xacro:macro>
+
+</robot>
